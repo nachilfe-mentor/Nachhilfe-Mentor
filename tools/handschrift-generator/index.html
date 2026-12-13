@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Handschrift-Generator: Text in echte Handschrift umwandeln | Nachhilfe Mentor</title>
+  <meta name="description" content="Kostenloser Handschrift-Generator für Schüler: Text tippen, als echte Stiftstriche in Goodnotes, Notability, OneNote oder als PDF öffnen. Druckschrift, Schreibschrift oder deine eigene Handschrift. Ohne Anmeldung, auch auf dem iPad.">
+  <link rel="canonical" href="https://nachhilfe-mentor.de/tools/handschrift-generator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#07090f">
+  <meta property="og:title" content="Handschrift-Generator: Text in echte Handschrift umwandeln">
+  <meta property="og:description" content="Tippen statt schreiben: Text wird zu echter, bearbeitbarer Handschrift für Goodnotes, Notability und PDF. Mit eigener Schrift und Schreibschrift.">
+  <meta property="og:image" content="https://nachhilfe-mentor.de/tools/handschrift-generator/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://nachhilfe-mentor.de/tools/handschrift-generator/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles/local-fonts.css">
+  <link rel="stylesheet" href="/styles/modern-tech.css">
+  <link rel="stylesheet" href="tool.css">
+  <link rel="modulepreload" href="js/app.js">
+  <link rel="preload" href="data/fonts/index.json" as="fetch" crossorigin>
+  <script src="/scripts/consent-banner.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://nachhilfe-mentor.de/tools/handschrift-generator/#app",
+        "name": "Handschrift-Generator",
+        "url": "https://nachhilfe-mentor.de/tools/handschrift-generator/",
+        "description": "Wandelt getippten Text in echte, bearbeitbare Handschrift um: für Goodnotes, Notability, OneNote, PDF und mehr. Mit Druckschrift, Schreibschrift und eigener Handschrift.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Browser (iPadOS, macOS, Windows, Android, ChromeOS)",
+        "inLanguage": "de",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+        "featureList": [
+          "Text in Handschrift umwandeln",
+          "Druckschrift, gemischt oder verbundene Schreibschrift",
+          "Eigene Handschrift zeichnen, per Foto oder aus Schriftdatei erstellen",
+          "Verschönerte Handschrift",
+          "Export für Goodnotes, Notability, Xournal++, PDF, SVG und als Bild",
+          "Überschriften und Stichpunkte aus Markdown"
+        ],
+        "publisher": { "@id": "https://nachhilfe-mentor.de/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://nachhilfe-mentor.de/#org",
+        "name": "Nachhilfe Mentor",
+        "url": "https://nachhilfe-mentor.de/",
+        "logo": "https://nachhilfe-mentor.de/onewebmedia/logo-ghost.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Nachhilfe Mentor", "item": "https://nachhilfe-mentor.de/" },
+{ "@type": "ListItem", "position": 2, "name": "Handschrift-Generator", "item": "https://nachhilfe-mentor.de/tools/handschrift-generator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Ist die Handschrift danach in Goodnotes bearbeitbar?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Die .goodnotes-Datei enthält echte Stiftstriche. Du kannst sie mit dem Lasso verschieben, umfärben, radieren und weiterschreiben, als hättest du sie selbst geschrieben." } },
+          { "@type": "Question", "name": "Funktioniert der Handschrift-Generator auf dem iPad?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Er läuft in Safari auf dem iPad. Beim Export öffnet sich das Teilen-Menü, dort wählst du Goodnotes, Notability oder eine andere App. Eine Installation ist nicht nötig. Nötig ist iPadOS 15.4 oder neuer." } },
+          { "@type": "Question", "name": "Kann ich meine eigene Handschrift verwenden?", "acceptedAnswer": { "@type": "Answer", "text": "Ja, auf drei Wegen: Buchstaben direkt mit Apple Pencil, Finger oder Maus zeichnen, eine ausgedruckte Vorlage fotografieren oder eine Handschrift-Schriftdatei (zum Beispiel aus Calligraphr) importieren." } },
+          { "@type": "Question", "name": "Werden meine Texte oder meine Handschrift hochgeladen?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Alles wird direkt in deinem Browser berechnet. Texte, Fotos und eigene Schriften verlassen dein Gerät nicht und werden nur lokal im Browser gespeichert." } },
+          { "@type": "Question", "name": "Welche Apps werden unterstützt?", "acceptedAnswer": { "@type": "Answer", "text": "Direkt als bearbeitbare Striche: Goodnotes, Notability und Xournal++. Als PDF funktioniert es in jeder App, zum Beispiel OneNote, Noteshelf, CollaNote, Apple Notizen, Word oder zum Ausdrucken. Außerdem gibt es SVG und ein transparentes Bild zum Einfügen." } },
+          { "@type": "Question", "name": "Was ist der Unterschied zwischen Druckschrift, gemischt und Schreibschrift?", "acceptedAnswer": { "@type": "Answer", "text": "Druckschrift schreibt jeden Buchstaben einzeln. Schreibschrift verbindet die Buchstaben eines Wortes zu einer durchgehenden Linie, wie die Schulausgangsschrift. Gemischt verbindet nur dort, wo es natürlich aussieht, so wie die meisten Jugendlichen schreiben." } },
+          { "@type": "Question", "name": "Kostet der Handschrift-Generator etwas?", "acceptedAnswer": { "@type": "Answer", "text": "Nein, er ist kostenlos und ohne Anmeldung nutzbar." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="hg-page">
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+      <img src="/onewebmedia/logo-ghost.png" alt="Nachhilfe Mentor Logo" width="36" height="36">
+      <span class="nav-logo-text">Nachhilfe Mentor</span>
+    </a>
+    <div class="nav-links">
+      <a href="/#features" class="nav-link">Features</a>
+      <a href="/#how-it-works" class="nav-link">Funktionsweise</a>
+      <a href="/tools/handschrift-generator/" class="nav-link active" aria-current="page">Handschrift-Tool</a>
+      <a href="/blog/" class="nav-link">Blog</a>
+      <a href="/#download" class="nav-link">Download</a>
+    </div>
+    <div class="nav-stores">
+      <a href="https://apps.apple.com/de/app/nachhilfe-mentor/id6740411879" class="nav-store-btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.470,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.09,16.67C20.06,16.74 19.67,18.11 18.71,19.5M13,3.5C13.730,2.67 14.94,2.04 15.94,2C16.07,3.17 15.6,4.35 14.9,5.19C14.21,6.04 13.07,6.7 11.95,6.61C11.8,5.46 12.36,4.26 13,3.5Z"/></svg>
+        App Store
+      </a>
+    </div>
+    <button class="mobile-toggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="mobile-nav" aria-label="Mobile Navigation">
+  <a href="/" class="nav-link">Startseite</a>
+  <a href="/tools/handschrift-generator/" class="nav-link">Handschrift-Tool</a>
+  <a href="/blog/" class="nav-link">Blog</a>
+  <a href="/#download" class="nav-link">App laden</a>
+  <a href="/datenschutzerklaerung.html" class="nav-link">Datenschutz</a>
+  <a href="/impressum.html" class="nav-link">Impressum</a>
+</nav>
+
+<main>
+  <header class="hg-hero">
+    <div class="container">
+      <nav class="hg-crumbs" aria-label="Brotkrumen"><a href="/">Nachhilfe Mentor</a> <span aria-hidden="true">›</span> <span>Handschrift-Generator</span></nav>
+      <h1>Handschrift-Generator: <span class="hg-grad">Text tippen, als echte Handschrift öffnen</span></h1>
+      <p class="hg-lead">Tippe deinen Mitschrieb oder Lernzettel und öffne ihn als <strong>bearbeitbare Stiftstriche</strong> in Goodnotes, Notability oder als PDF. Druckschrift, Schreibschrift oder <strong>deine eigene Handschrift</strong>. Kostenlos, ohne Anmeldung, auch auf dem iPad.</p>
+      <ul class="hg-badges" aria-label="Vorteile">
+        <li>Kostenlos</li><li>Ohne Anmeldung</li><li>Texte bleiben auf deinem Gerät</li><li>iPad, Mac, Windows</li>
+      </ul>
+    </div>
+  </header>
+
+  <section id="tool" class="hg-tool" aria-label="Handschrift-Generator">
+    <div class="hg-app">
+      <div class="hg-panel">
+        <div class="hg-field">
+          <div class="hg-label-row">
+            <label for="hg-text" class="hg-label">1. Dein Text</label>
+            <span class="hg-mini-actions"><button type="button" id="hg-example" class="hg-link">Beispiel</button><button type="button" id="hg-clear" class="hg-link">Leeren</button></span>
+          </div>
+          <textarea id="hg-text" class="ph-no-capture" spellcheck="true" placeholder="Text eintippen oder einfügen …"></textarea>
+          <p class="hg-hint"><code># Überschrift</code> <code>- Stichpunkt</code> <code>Begriff:</code> werden automatisch schön gesetzt.</p>
+        </div>
+
+        <div class="hg-field">
+          <span class="hg-label">2. Schrift</span>
+          <div class="hg-seg" id="hg-style" role="group" aria-label="Schriftart">
+            <button type="button" data-style="print">Druckschrift</button>
+            <button type="button" data-style="mixed">Gemischt</button>
+            <button type="button" data-style="cursive">Schreibschrift</button>
+          </div>
+          <div class="hg-fonts" id="hg-fonts" aria-label="Handschriften"></div>
+          <p class="hg-hint" id="hg-style-note"></p>
+        </div>
+
+        <div class="hg-field hg-row">
+          <label class="hg-switch"><input type="checkbox" id="hg-pretty"><span class="hg-switch-ui" aria-hidden="true"></span><span><strong>Verschönert</strong><small>gleichmäßiger und ordentlicher</small></span></label>
+          <button type="button" class="hg-btn hg-btn-ghost" id="hg-reroll" title="Andere zufällige Variante">Neu mischen</button>
+        </div>
+
+        <details class="hg-more">
+          <summary>Mehr Einstellungen</summary>
+          <div class="hg-field">
+            <label class="hg-label-sm" for="hg-nat">Natürlichkeit</label>
+            <div class="hg-range"><span>ordentlich</span><input type="range" id="hg-nat" min="0" max="1" step="0.05"><span>lebendig</span></div>
+          </div>
+          <div class="hg-field">
+            <label class="hg-label-sm" for="hg-size">Schriftgröße</label>
+            <div class="hg-range"><span>klein</span><input type="range" id="hg-size" min="0.75" max="1.4" step="0.05"><span>groß</span></div>
+          </div>
+          <div class="hg-field">
+            <span class="hg-label-sm">Papier (Vorschau, PDF)</span>
+            <div class="hg-seg hg-seg-sm" id="hg-paper"><button type="button" data-paper="blank">Blanko</button><button type="button" data-paper="lined">Liniert</button><button type="button" data-paper="grid">Kariert</button></div>
+          </div>
+          <div class="hg-field">
+            <span class="hg-label-sm">Stiftfarbe</span>
+            <div class="hg-colors" id="hg-color"><button type="button" data-color="schwarz" style="--c:#1a1a21" aria-label="Schwarz"></button><button type="button" data-color="blau" style="--c:#1c40ad" aria-label="Blau"></button><button type="button" data-color="rot" style="--c:#c72129" aria-label="Rot"></button><button type="button" data-color="gruen" style="--c:#0f804d" aria-label="Grün"></button></div>
+          </div>
+          <div class="hg-field">
+            <span class="hg-label-sm">Überschriften</span>
+            <div class="hg-colors" id="hg-hcolor"><button type="button" data-color="schwarz" style="--c:#1a1a21" aria-label="Schwarz"></button><button type="button" data-color="blau" style="--c:#1c40ad" aria-label="Blau"></button><button type="button" data-color="rot" style="--c:#c72129" aria-label="Rot"></button><button type="button" data-color="gruen" style="--c:#0f804d" aria-label="Grün"></button></div>
+          </div>
+        </details>
+
+        <div class="hg-field hg-export" aria-label="Exportieren">
+          <span class="hg-label">3. Öffnen in …</span>
+          <div class="hg-export-main">
+            <button type="button" class="hg-btn hg-btn-primary" data-fmt="goodnotes"><span>Goodnotes</span><small>bearbeitbare Striche</small></button>
+            <button type="button" class="hg-btn hg-btn-primary hg-btn-alt" data-fmt="notability"><span>Notability</span><small>bearbeitbare Striche</small></button>
+          </div>
+          <div class="hg-export-more">
+            <button type="button" class="hg-btn hg-btn-ghost" data-fmt="pdf">PDF <small>OneNote, Noteshelf, alle Apps</small></button>
+            <button type="button" class="hg-btn hg-btn-ghost" id="hg-copy">Als Bild kopieren</button>
+            <button type="button" class="hg-btn hg-btn-ghost" data-fmt="xopp">Xournal++</button>
+            <button type="button" class="hg-btn hg-btn-ghost" data-fmt="svg">SVG</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hg-preview">
+        <div class="hg-preview-bar"><span>Vorschau</span><span id="hg-pagecount"></span></div>
+        <div class="hg-pages ph-no-capture" id="hg-pages" aria-live="polite"><div class="hg-empty">Lädt …</div></div>
+      </div>
+    </div>
+
+    <div class="hg-ready" id="hg-ready" hidden>
+      <span>Datei <strong id="hg-ready-name"></strong> ist bereit.</span>
+      <button type="button" class="hg-btn hg-btn-primary" id="hg-ready-go">Jetzt öffnen</button>
+      <button type="button" class="hg-link" id="hg-ready-close" aria-label="Schließen">✕</button>
+    </div>
+    <div class="hg-toast" id="hg-toast" role="status" hidden></div>
+    <div class="hg-menu" id="hg-menu" hidden>
+      <button type="button" data-act="edit">Weiter bearbeiten</button>
+      <button type="button" data-act="rename">Umbenennen</button>
+      <button type="button" data-act="export">Als Datei teilen</button>
+      <button type="button" data-act="delete" class="hg-danger">Löschen</button>
+    </div>
+  </section>
+
+  <dialog id="hg-studio" class="hg-studio" aria-labelledby="hg-st-title">
+    <div class="hg-st-head">
+      <h2 id="hg-st-title">Eigene Schrift erstellen</h2>
+      <button type="button" class="hg-link hg-st-x" id="hg-st-close" aria-label="Schließen">✕</button>
+    </div>
+    <div class="hg-st-tabs" role="tablist">
+      <button type="button" role="tab" data-tab="draw">Zeichnen</button>
+      <button type="button" role="tab" data-tab="photo">Foto einer Vorlage</button>
+      <button type="button" role="tab" data-tab="import">Aus anderer App</button>
+    </div>
+
+    <div class="hg-st-pane" data-pane="draw">
+      <p>Schreib jeden Buchstaben einmal mit Apple Pencil, Finger oder Maus. Bitte nur deine eigene Handschrift verwenden. Für Schreibschrift: schreib die Buchstaben mit An- und Abstrich, die Verbindungen macht das Tool.</p>
+      <label class="hg-label-sm" for="hg-st-name">Name deiner Schrift</label>
+      <input type="text" id="hg-st-name" maxlength="40" class="hg-input">
+      <div class="hg-st-sets">
+        <button type="button" class="hg-st-set" data-set="quick"><strong>Schnell</strong><span>Kleinbuchstaben und Satzzeichen, etwa 3 Minuten</span></button>
+        <button type="button" class="hg-st-set" data-set="full"><strong>Vollständig</strong><span>Mit Großbuchstaben, Zahlen und Varianten, etwa 8 Minuten</span></button>
+      </div>
+    </div>
+
+    <div class="hg-st-pane" data-pane="draw-run" hidden>
+      <div class="hg-st-progress"><div id="hg-st-bar"></div></div>
+      <div class="hg-st-prompt">Schreibe: <span id="hg-st-char" class="hg-st-char"></span> <span id="hg-st-variant" class="hg-muted"></span><span class="hg-st-count" id="hg-st-prog"></span></div>
+      <canvas id="hg-st-canvas" class="hg-st-canvas" aria-label="Schreibfeld"></canvas>
+      <div class="hg-st-legend"><span class="l-x">Mittellinie</span><span class="l-b">Grundlinie</span></div>
+      <div class="hg-st-tools">
+        <button type="button" class="hg-btn hg-btn-ghost" id="hg-st-undo">Rückgängig</button>
+        <button type="button" class="hg-btn hg-btn-ghost" id="hg-st-clear">Löschen</button>
+        <span class="hg-flex"></span>
+        <button type="button" class="hg-btn hg-btn-ghost" id="hg-st-back">Zurück</button>
+        <button type="button" class="hg-btn hg-btn-ghost" id="hg-st-skip">Überspringen</button>
+        <button type="button" class="hg-btn hg-btn-primary" id="hg-st-next">Weiter</button>
+      </div>
+      <div class="hg-st-live"><span class="hg-label-sm">So sieht deine Schrift aus</span><div id="hg-st-preview" class="hg-st-prev"></div></div>
+      <div class="hg-st-foot"><button type="button" class="hg-btn hg-btn-primary" id="hg-st-save" disabled>Speichern und benutzen</button><span class="hg-muted">Fehlende Zeichen werden aus der Druckschrift ergänzt.</span></div>
+    </div>
+
+    <div class="hg-st-pane" data-pane="photo" hidden>
+      <ol class="hg-steps">
+        <li><button type="button" class="hg-btn hg-btn-ghost" id="hg-st-template">Vorlage herunterladen (PDF)</button> und ausdrucken.</li>
+        <li>Jedes Kästchen mit dunklem Stift ausfüllen, Buchstaben auf der Linie.</li>
+        <li>Blatt gerade und hell fotografieren, alle vier schwarzen Ecken müssen drauf sein.</li>
+      </ol>
+      <label class="hg-label-sm" for="hg-st-photo-name">Name deiner Schrift</label>
+      <input type="text" id="hg-st-photo-name" maxlength="40" class="hg-input" value="Meine Schrift">
+      <label class="hg-drop"><input type="file" id="hg-st-photo" accept="image/*" multiple hidden><strong>Foto auswählen</strong><span>oder mit der Kamera aufnehmen (beide Seiten der Vorlage möglich)</span></label>
+      <div id="hg-st-photo-status" class="hg-st-status" aria-live="polite"></div>
+    </div>
+
+    <div class="hg-st-pane" data-pane="import" hidden>
+      <p>Übernimm deine eigene Handschrift, die du schon woanders erstellt hast:</p>
+      <ul class="hg-st-sources">
+        <li><strong>Schriftdatei</strong> (.ttf, .otf, .woff) aus Calligraphr, iFontMaker, MyScriptFont oder FontForge</li>
+        <li><strong>Penvy</strong>: Datenexport als .json</li>
+        <li><strong>Handschrift-Datei</strong> (.handschrift.json), die jemand mit diesem Tool geteilt hat</li>
+      </ul>
+      <label class="hg-drop" id="hg-st-drop"><input type="file" id="hg-st-file" accept=".ttf,.otf,.woff,.woff2,.json,application/json,font/ttf,font/otf,font/woff,font/woff2" hidden><strong>Datei auswählen</strong><span>oder hierher ziehen</span></label>
+      <div id="hg-st-import-status" class="hg-st-status" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <article class="hg-content container">
+    <section id="so-gehts">
+      <h2>So funktioniert der Handschrift-Generator</h2>
+      <div class="hg-cards">
+        <div class="hg-card"><span class="hg-num">1</span><h3>Text eingeben</h3><p>Tippen oder einfügen, zum Beispiel aus Word, Google Docs oder einer KI-Zusammenfassung. <code>#</code> macht eine Überschrift, <code>-</code> einen Stichpunkt, und Zeilen wie „Definition:“ werden unterstrichen.</p></div>
+        <div class="hg-card"><span class="hg-num">2</span><h3>Schrift aussuchen</h3><p>Druckschrift, gemischt oder echte verbundene Schreibschrift. Mit <strong>Verschönert</strong> wird die Schrift gleichmäßiger, mit „Neu mischen“ sieht jeder Buchstabe wieder etwas anders aus.</p></div>
+        <div class="hg-card"><span class="hg-num">3</span><h3>In deiner App öffnen</h3><p>Ein Tipp auf <strong>Goodnotes</strong> oder <strong>Notability</strong> und die Seite liegt als echte Stiftstriche in deiner App. Für alle anderen Apps gibt es PDF und Bild.</p></div>
+      </div>
+    </section>
+
+    <section id="eigene-handschrift">
+      <h2>Eigene Handschrift erstellen: in 3 Minuten</h2>
+      <p>Am natürlichsten sieht es mit deiner eigenen Schrift aus. Du hast drei Wege, alle direkt im Browser:</p>
+      <div class="hg-cards">
+        <div class="hg-card"><h3>Zeichnen</h3><p>Mit Apple Pencil, Finger oder Maus schreibst du jeden Buchstaben einmal auf Hilfslinien. Die Schnell-Variante dauert etwa drei Minuten.</p></div>
+        <div class="hg-card"><h3>Foto einer Vorlage</h3><p>Vorlage ausdrucken, mit deinem Lieblingsstift ausfüllen, fotografieren. Das Tool erkennt die Kästchen automatisch, auch wenn das Foto schräg ist.</p></div>
+        <div class="hg-card"><h3>Aus anderen Apps</h3><p>Du hast schon eine Handschrift-Schrift aus Calligraphr oder einer anderen App? Lade die .ttf- oder .otf-Datei hoch, oder importiere deinen Penvy-Export.</p></div>
+      </div>
+      <p><a href="#tool" data-open-studio class="hg-btn hg-btn-primary">Eigene Schrift jetzt erstellen</a></p>
+    </section>
+
+    <section id="schreibschrift">
+      <h2>Druckschrift, gemischt oder Schreibschrift?</h2>
+      <p><strong>Druckschrift</strong> setzt jeden Buchstaben einzeln, gut lesbar wie die Grundschrift. <strong>Schreibschrift</strong> verbindet alle Buchstaben eines Wortes zu einer durchgehenden Linie. Bei den eingebauten Schreibschriften (Vereinfachte Ausgangsschrift, Lateinische Ausgangsschrift, Schulausgangsschrift) sind die Verbindungen von Schriftgestaltern für jedes Buchstabenpaar festgelegt, deshalb sitzen sie wie in der Schule gelernt. <strong>Gemischt</strong> verbindet nur dort, wo es natürlich wirkt, so wie die meisten Jugendlichen schreiben.</p>
+      <p>Bei deiner eigenen Schrift berechnet das Tool die Verbindungen selbst: Es sucht für jeden Buchstaben den Ausgangs- und Eingangspunkt und legt eine glatte Kurve dazwischen, die in Richtung und Krümmung zu deinem Strich passt.</p>
+    </section>
+
+    <section id="importieren">
+      <h2>Handschrift in Goodnotes, Notability und andere Apps importieren</h2>
+      <div class="hg-table-wrap">
+        <table class="hg-table">
+          <thead><tr><th>App</th><th>iPad</th><th>Mac / PC</th><th>Ergebnis</th></tr></thead>
+          <tbody>
+            <tr><td>Goodnotes</td><td>„Goodnotes“ tippen, im Teilen-Menü Goodnotes wählen</td><td>.goodnotes-Datei doppelklicken oder in Goodnotes importieren</td><td>Bearbeitbare Striche</td></tr>
+            <tr><td>Notability</td><td>„Notability“ tippen, im Teilen-Menü Notability wählen</td><td>.note-Datei in Notability importieren</td><td>Bearbeitbare Striche</td></tr>
+            <tr><td>Xournal++, Saber</td><td>.xopp im Teilen-Menü öffnen</td><td>Datei öffnen</td><td>Bearbeitbare Striche</td></tr>
+            <tr><td>OneNote, Noteshelf, CollaNote, Notizen</td><td>„PDF“ tippen und App wählen</td><td>PDF einfügen oder importieren</td><td>Vektor-PDF in Top-Qualität</td></tr>
+            <tr><td>Word, Pages, Canva, Keynote</td><td>„Als Bild kopieren“, dann einfügen</td><td>„Als Bild kopieren“ oder SVG</td><td>Transparentes Bild</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Tipp: Wenn auf dem iPad nichts passiert, tippe in der Leiste unten auf „Jetzt öffnen“. Safari erlaubt das Teilen-Menü nur direkt nach einem Tipp.</p>
+    </section>
+
+    <section id="datenschutz-tool">
+      <h2>Datenschutz: deine Texte bleiben bei dir</h2>
+      <p>Der Handschrift-Generator rechnet komplett in deinem Browser. Dein Text, deine Fotos und deine eigene Schrift werden <strong>nicht hochgeladen</strong> und landen auf keinem Server. Eigene Schriften und deinen letzten Text speichert der Browser lokal auf deinem Gerät. Safari löscht solche Daten, wenn du die Seite 7 Tage nicht besuchst. Sichere deine Schrift deshalb über „⋯ › Als Datei teilen“, so kannst du sie jederzeit wieder importieren, auch auf einem anderen Gerät.</p>
+    </section>
+
+    <section id="fair">
+      <h2>Fair nutzen</h2>
+      <p>Das Tool ist für deine eigenen Notizen, Lernzettel und Mitschriften gedacht. Wenn eine Lehrkraft ausdrücklich eine selbst geschriebene Abgabe verlangt, gilt das natürlich weiter. Frag im Zweifel nach.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Häufige Fragen</h2>
+      <details class="hg-faq" open><summary>Ist die Handschrift danach in Goodnotes bearbeitbar?</summary><p>Ja. Die .goodnotes-Datei enthält echte Stiftstriche. Du kannst sie mit dem Lasso verschieben, umfärben, radieren und weiterschreiben, als hättest du sie selbst geschrieben.</p></details>
+      <details class="hg-faq"><summary>Funktioniert der Handschrift-Generator auf dem iPad?</summary><p>Ja. Er läuft in Safari auf dem iPad. Beim Export öffnet sich das Teilen-Menü, dort wählst du Goodnotes, Notability oder eine andere App. Eine Installation ist nicht nötig. Nötig ist iPadOS 15.4 oder neuer.</p></details>
+      <details class="hg-faq"><summary>Kann ich meine eigene Handschrift verwenden?</summary><p>Ja, auf drei Wegen: Buchstaben direkt mit Apple Pencil, Finger oder Maus zeichnen, eine ausgedruckte Vorlage fotografieren oder eine Handschrift-Schriftdatei (zum Beispiel aus Calligraphr) importieren.</p></details>
+      <details class="hg-faq"><summary>Werden meine Texte oder meine Handschrift hochgeladen?</summary><p>Nein. Alles wird direkt in deinem Browser berechnet. Texte, Fotos und eigene Schriften verlassen dein Gerät nicht und werden nur lokal im Browser gespeichert.</p></details>
+      <details class="hg-faq"><summary>Welche Apps werden unterstützt?</summary><p>Direkt als bearbeitbare Striche: Goodnotes, Notability und Xournal++. Als PDF funktioniert es in jeder App, zum Beispiel OneNote, Noteshelf, CollaNote, Apple Notizen, Word oder zum Ausdrucken. Außerdem gibt es SVG und ein transparentes Bild zum Einfügen.</p></details>
+      <details class="hg-faq"><summary>Was ist der Unterschied zwischen Druckschrift, gemischt und Schreibschrift?</summary><p>Druckschrift schreibt jeden Buchstaben einzeln. Schreibschrift verbindet die Buchstaben eines Wortes zu einer durchgehenden Linie, wie die Schulausgangsschrift. Gemischt verbindet nur dort, wo es natürlich aussieht, so wie die meisten Jugendlichen schreiben.</p></details>
+      <details class="hg-faq"><summary>Kostet der Handschrift-Generator etwas?</summary><p>Nein, er ist kostenlos und ohne Anmeldung nutzbar.</p></details>
+    </section>
+
+    <aside class="hg-cta">
+      <h2>Aus deinen Notizen Karteikarten machen?</h2>
+      <p>Mit der Nachhilfe Mentor App werden Mitschriften zu Karteikarten, Tests und Zusammenfassungen, mit deinem persönlichen KI-Lerncoach.</p>
+      <a class="hg-btn hg-btn-primary" href="https://apps.apple.com/de/app/nachhilfe-mentor/id6740411879" target="_blank" rel="noopener">Im App Store laden</a>
+      <a class="hg-btn hg-btn-ghost" href="https://play.google.com/store/apps/details?id=com.thuemmlerai.nachhilfementor" target="_blank" rel="noopener">Bei Google Play</a>
+    </aside>
+
+    <section id="credits" class="hg-credits">
+      <h2>Schriften und Technik</h2>
+      <p>Die eingebauten Schriften basieren auf <a href="https://github.com/TypeTogether/Playwrite" target="_blank" rel="noopener">Playwrite</a> (TypeTogether), <a href="https://github.com/googlefonts/caveat" target="_blank" rel="noopener">Caveat</a> (Impallari Type) und Patrick Hand (Patrick Wagesreiter), alle unter der <a href="licenses.html">SIL Open Font License</a>. Textsatz mit HarfBuzz (MIT). Goodnotes- und Notability-Export nach dem Formatwissen von gnnote (MIT). Goodnotes und Notability sind Marken ihrer jeweiligen Inhaber, dieses Tool ist unabhängig.</p>
+    </section>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="/onewebmedia/logo-ghost.png" alt="Nachhilfe Mentor" width="32" height="32">
+          <span class="footer-logo-text">Nachhilfe Mentor</span>
+        </div>
+        <p class="footer-tagline">Dein persönlicher KI-Lerncoach. Smarter lernen, mehr behalten.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produkt</h4>
+        <a href="/#features">Features</a>
+        <a href="/tools/handschrift-generator/">Handschrift-Generator</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#download">Download</a>
+      </div>
+      <div class="footer-col">
+        <h4>Rechtliches</h4>
+        <a href="/datenschutzerklaerung.html">Datenschutz</a>
+        <a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="/impressum.html">Impressum</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="mailto:support@nachhilfe-mentor.de">Kontakt</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 <a href="https://thuemmlerai.com">Thümmler AI GmbH</a>. Alle Rechte vorbehalten.</p>
+    </div>
+  </div>
+</footer>
+
+<noscript><p class="hg-noscript">Der Handschrift-Generator braucht JavaScript.</p></noscript>
+<script src="/scripts/modern-tech.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

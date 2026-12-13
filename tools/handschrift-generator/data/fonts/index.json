@@ -1,0 +1,38 @@
+[
+ {
+  "id": "de-grund",
+  "name": "Druckschrift (Grundschrift)",
+  "style": "print",
+  "preview": "de-grund/preview.svg"
+ },
+ {
+  "id": "de-va",
+  "name": "Schreibschrift (VA)",
+  "style": "cursive",
+  "preview": "de-va/preview.svg"
+ },
+ {
+  "id": "de-la",
+  "name": "Schreibschrift (LA)",
+  "style": "cursive",
+  "preview": "de-la/preview.svg"
+ },
+ {
+  "id": "de-sas",
+  "name": "Schreibschrift (SAS)",
+  "style": "cursive",
+  "preview": "de-sas/preview.svg"
+ },
+ {
+  "id": "caveat",
+  "name": "Locker gemischt",
+  "style": "mixed",
+  "preview": "caveat/preview.svg"
+ },
+ {
+  "id": "patrick",
+  "name": "Druck locker",
+  "style": "print",
+  "preview": "patrick/preview.svg"
+ }
+]
