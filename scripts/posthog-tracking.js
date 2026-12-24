@@ -58,9 +58,10 @@
     capture_pageleave: true,
     cookieless_mode: "always",
     person_profiles: "identified_only",
-    session_recording: {
-      maskAllInputs: true
-    },
+    // Keine Heatmaps (Mausbewegungen, Klickpositionen) und keine Bildschirmaufzeichnung.
+    // Lokal gesetzte Werte gehen den Einstellungen des PostHog-Projekts vor.
+    capture_heatmaps: false,
+    disable_session_recording: true,
     before_send: function (event) {
       if (!event || !event.properties) return event;
       delete event.properties.$initial_person_info;
