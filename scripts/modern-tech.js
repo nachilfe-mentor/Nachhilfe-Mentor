@@ -128,3 +128,51 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(spawnParticle, 400);
   }
 });
+
+// ── Store-Links: passender Store je Gerät, Herkunft je Position ──
+(function () {
+  const APPLE = 'https://apps.apple.com/de/app/nachhilfe-mentor/id6740411879';
+  const PLAY = 'https://play.google.com/store/apps/details?id=com.thuemmlerai.nachhilfementor';
+  // Anbieter-Nummer aus App Store Connect (Analytics, Kampagnenlink). Leer = Apple-Links bleiben unverändert.
+  const APPLE_PROVIDER = '';
+
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const isAndroid = !isIOS && /Android/.test(ua);
+  if (isIOS) document.documentElement.classList.add('os-ios');
+  if (isAndroid) document.documentElement.classList.add('os-android');
+
+  function place(link) {
+    if (link.closest('nav')) return 'nav';
+    if (link.closest('.app-hint')) return 'artikel';
+    if (link.closest('.blog-cta')) return 'ende';
+    return location.pathname === '/' ? 'start' : 'seite';
+  }
+
+  function withSource(link) {
+    const href = link.getAttribute('href');
+    if (href === PLAY) {
+      const slug = (location.pathname.split('/').filter(Boolean).pop() || 'start').replace(/\.html$/, '');
+      const source = 'utm_source=website&utm_medium=' + place(link) + '&utm_campaign=' + slug;
+      link.href = PLAY + '&referrer=' + encodeURIComponent(source);
+    } else if (href === APPLE && APPLE_PROVIDER) {
+      link.href = APPLE + '?pt=' + APPLE_PROVIDER + '&ct=web-' + place(link) + '&mt=8';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.navbar .mobile-toggle');
+    const reading = location.pathname.startsWith('/blog/');
+    if (toggle && reading && (isIOS || isAndroid)) {
+      const btn = document.createElement('a');
+      btn.className = 'nav-app-btn';
+      btn.href = isIOS ? APPLE : PLAY;
+      btn.target = '_blank';
+      btn.rel = 'noopener';
+      btn.textContent = 'Zur App';
+      btn.setAttribute('data-ph-label', 'Zur App (Handy-Leiste)');
+      toggle.before(btn);
+    }
+    document.querySelectorAll('a[href]').forEach(withSource);
+  });
+})();

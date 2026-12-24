@@ -213,6 +213,8 @@ img.blog-card-img {
   line-height: 1.7;
 }
 
+.blog-post-updated { margin-top: 12px; font-size: 14px; color: var(--text-secondary); }
+
 /* ─── Blog Post Content ──────────────────────── */
 .blog-post-content {
   padding: 40px 0 120px;
@@ -336,6 +338,93 @@ img.blog-card-img {
   display: inline-flex;
 }
 
+/* ─── App-Hinweis im Artikel ─────────────────── */
+.app-hint {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin: 48px 0;
+  padding: 28px 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.app-hint-body { flex: 1; min-width: 0; }
+.blog-post-content .app-hint p { margin: 0; line-height: 1.6; }
+.blog-post-content .app-hint .app-hint-label { font-size: 13px; }
+.blog-post-content .app-hint .app-hint-title {
+  margin: 6px 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+.blog-post-content .app-hint .app-hint-text { font-size: 16px; }
+.blog-post-content .app-hint .app-hint-price { margin-top: 6px; font-size: 14px; }
+.blog-post-content .app-hint .app-hint-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.blog-post-content .app-hint-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.blog-post-content .app-hint-btn:hover { border-color: var(--border-glow); color: var(--text-primary); }
+.app-hint-qr { flex: none; margin: 0; text-align: center; }
+.blog-post-content .app-hint-qr img { display: block; margin: 0 auto 8px; padding: 14px; background: #fff; border-radius: 10px; }
+.app-hint-qr figcaption { font-size: 13px; color: var(--text-secondary); }
+.os-ios .app-hint-btn[data-store="android"],
+.os-android .app-hint-btn[data-store="ios"],
+.os-ios .app-hint-qr,
+.os-android .app-hint-qr { display: none; }
+@media (max-width: 389px) {
+  .blog-post-title,
+  .blog-post-content h2 { hyphens: auto; overflow-wrap: anywhere; }
+}
+
+/* ─── Musterlösung und Übungen ───────────────── */
+.blog-post-content h2[id] { scroll-margin-top: 88px; }
+.jump a { display: inline-block; margin-right: 18px; padding: 4px 0; }
+.muster {
+  margin: 24px 0 32px;
+  padding: 28px 32px 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.muster-teil {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.blog-post-content .quelle { margin-top: -12px; font-size: 14px; }
+.blog-post-content .uebung { margin-bottom: 28px; }
+.blog-post-content .uebung > p { margin-bottom: 8px; }
+.loesung summary {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--blue);
+}
+.loesung summary::before { content: "+ "; }
+.loesung[open] summary::before { content: "− "; }
+.loesung summary::-webkit-details-marker { display: none; }
+.elfchen-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0 32px; }
+.elfchen { padding: 20px 22px 4px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.blog-post-content .elfchen p { margin-bottom: 14px; }
+
 /* ─── Responsive ─────────────────────────────── */
 @media (max-width: 768px) {
   .blog-grid {
@@ -350,4 +439,9 @@ img.blog-card-img {
   .blog-cta {
     padding: 28px 20px;
   }
+
+  .app-hint { padding: 24px 20px; }
+  .app-hint-qr { display: none; }
+  .muster { padding: 22px 18px 4px; }
+  .elfchen-liste { grid-template-columns: 1fr; }
 }
