@@ -108,6 +108,25 @@ class WebsiteIntegrity(unittest.TestCase):
             self.assertIn("play.google.com", block, page.name)
             self.assertIn("apps.apple.com", block, page.name)
 
+    def test_privacy_policy_translations_match(self):
+        pages = {
+            "datenschutzerklaerung.html": ("Dezember 2026", "Herkunftsangabe"),
+            "privacy-policy.html": ("December 2026", "source label"),
+            "politique-de-confidentialite.html": ("décembre 2026", "indication de provenance"),
+        }
+        numbers = {}
+        for name, needles in pages.items():
+            text = read(ROOT / name)
+            for needle in needles:
+                self.assertIn(needle, text, name)
+            plain = re.sub(r"<[^>]+>", "\n", text)
+            numbers[name] = set(re.findall(r"^\s*(\d{1,2}(?:\.\d{1,2})?)\.? +\S", plain, re.M))
+        german = numbers.pop("datenschutzerklaerung.html")
+        # Hosting (5.1), Handschrift-Generator (5.4) und der letzte Abschnitt.
+        self.assertGreaterEqual(german, {"5.1", "5.4", "16"})
+        for name, found in numbers.items():
+            self.assertEqual(found, german, name)
+
     def test_qr_target_exists(self):
         self.assertTrue((ROOT / "onewebmedia" / "qr-app.svg").exists())
         page = read(ROOT / "app" / "index.html")
