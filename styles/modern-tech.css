@@ -209,6 +209,25 @@ section { position: relative; overflow: hidden; }
 .nav-store-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 .nav-store-btn:hover { border-color: var(--border-glow); background: var(--bg-card-hover); }
 
+/* Store-Knopf in der Handy-Leiste, wird per Skript nur auf iOS und Android eingefügt */
+.nav-app-btn {
+  display: none;
+  align-items: center;
+  min-height: 40px;
+  margin-left: auto;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #07090f;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.nav-app-btn + .mobile-toggle { margin-left: 4px; }
+@media (max-width: 389px) {
+  .nav-logo:has(~ .nav-app-btn) .nav-logo-text { display: none; }
+}
+
 .mobile-toggle {
   display: none;
   flex-direction: column;
@@ -926,6 +945,7 @@ section { position: relative; overflow: hidden; }
   :root { --nav-height: 64px; }
   .nav-links, .nav-stores { display: none; }
   .mobile-toggle { display: flex; }
+  .nav-app-btn { display: inline-flex; }
 
   .hero { padding-bottom: 60px; }
   .hero-inner { grid-template-columns: minmax(0, 1fr); text-align: center; }

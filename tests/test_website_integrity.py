@@ -3,6 +3,7 @@
 Aufruf: python3 tests/test_website_integrity.py
 """
 
+import html
 import json
 import re
 import shutil
@@ -74,6 +75,45 @@ class WebsiteIntegrity(unittest.TestCase):
         missing = [str(p.relative_to(ROOT)) for p in LEARNING + POSTS + HOME
                    if 'name="apple-itunes-app" content="app-id=6740411879"' not in read(p)]
         self.assertEqual(missing, [])
+
+
+    def test_reworked_articles_have_short_titles(self):
+        for page in (p for p in POSTS if 'id="app-hinweis"' in read(p)):
+            title = html.unescape(re.search(r"<title>([^<]*)</title>", read(page)).group(1))
+            self.assertLessEqual(len(title), 60, (page.name, title))
+            self.assertNotIn("Nachhilfe Mentor Blog", title, page.name)
+
+    def test_line_breaks_are_closed(self):
+        hits = [p.name for p in POSTS if re.search(r"<br[^\s/>]", read(p))]
+        self.assertEqual(hits, [])
+
+    def test_app_hint_is_complete(self):
+        hinted = [p for p in POSTS if 'id="app-hinweis"' in read(p)]
+        self.assertGreaterEqual(len(hinted), 12)
+        for page in hinted:
+            text = read(page)
+            block = re.search(r'<section class="app-hint".*?</section>', text, re.S).group(0)
+            for needle in ("apps.apple.com/de/app/nachhilfe-mentor/id6740411879",
+                           "com.thuemmlerai.nachhilfementor", "/onewebmedia/qr-app.svg",
+                           "In eigener Sache", "Abo optional"):
+                self.assertIn(needle, block, page.name)
+            for anchor in re.findall(r'href="#([^"]+)"', text):
+                self.assertEqual(text.count(f'id="{anchor}"'), 1, (page.name, anchor))
+
+    def test_end_block_offers_both_stores_on_every_device(self):
+        css = read(ROOT / "blog" / "blog.css")
+        self.assertNotRegex(css, r"\.os-(ios|android) \.blog-cta")
+        for page in (p for p in POSTS if 'class="blog-cta' in read(p)):
+            block = read(page).split('class="blog-cta', 1)[1]
+            self.assertIn("play.google.com", block, page.name)
+            self.assertIn("apps.apple.com", block, page.name)
+
+    def test_qr_target_exists(self):
+        self.assertTrue((ROOT / "onewebmedia" / "qr-app.svg").exists())
+        page = read(ROOT / "app" / "index.html")
+        self.assertIn('id="app-ios"', page)
+        self.assertIn('id="app-android"', page)
+        self.assertIn("noindex", page)
 
 
 if __name__ == "__main__":
