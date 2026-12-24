@@ -125,6 +125,15 @@ Les parents et les enfants peuvent exercer les droits d'accès, de rectification
 <strong>3.5 Ce que nous ne faisons pas avec les enfants</strong>
 Nous n'affichons pas de publicité de tiers et nous ne vendons pas de données. À partir de la version 4.3.28, les statistiques d'utilisation ne fonctionnent que pour les personnes de 16 ans ou plus qui disent oui. Il en va encore autrement dans les versions 4.3.27 et 4.2.1 (section 4.14).
 
+<strong>3.6 Les enfants et l'IA</strong>
+La personne qui écrit ou parle au mentor d'apprentissage dans Lyn, ou qui se fait expliquer des exercices, a affaire à une IA et non à un être humain. Pour la protection des données des enfants, les textes déterminants pour nous sont surtout le RGPD (en particulier l'article 8) et la loi allemande TDDDG. Voici ce que nous faisons :
+• Nous demandons la date de naissance et exigeons l'accord d'un parent en dessous de 16 ans (section 3.1). L'âge repose sur la déclaration de l'utilisateur ; nous ne vérifions pas de pièces d'identité.
+• Lorsque vous envoyez du texte, des photos ou des fichiers à l'IA, notre serveur lui donne des règles de protection fixes : pas de contenu sexuel, glorifiant la violence ou dangereux, pas de demande d'adresse, de numéro de téléphone ou de mot de passe, en cas de crise un renvoi vers des adultes de confiance et des numéros d'urgence, et une réponse honnête à la question de savoir si l'on parle à un être humain.
+• Pour ces demandes adressées à Google, des filtres de sécurité sont en plus activés. Lors des conversations vocales, l'appareil se connecte directement à Google ; ces filtres de notre serveur n'y agissent pas.
+• Dans les résumés, les tests et les exercices, vous pouvez signaler des contenus de l'IA dans l'application. Vous pouvez aussi toujours nous joindre à support@nachhilfe-mentor.de.
+• Aucun filtre n'est parfait. Les réponses peuvent être fausses ou inadaptées.
+Les règles de protection et les filtres de notre serveur ne s'appliquent pas aux demandes que l'ancienne version Android 4.2.1 envoie directement aux fournisseurs.
+
 
 <strong>4. L'application : quelles données, pour quoi, sur quelle base</strong>
 
@@ -169,6 +178,7 @@ La section 3.3 explique ce que voient les parents. Nous traitons l'association e
 <strong>4.8 Abonnement familial, invitations et parrainages</strong>
 Abonnement familial (dès qu'il sera proposé) : jusqu'à 2 adultes et 5 enfants. Nous enregistrons qui fait partie de la famille, les invitations et les rapports destinés à la personne qui gère la famille.
 Invitations et parrainages : vous obtenez un lien ou un code et vous le transmettez vous-même. La personne qui ouvre le lien voit votre nom affiché abrégé. Pour les parrainages, nous enregistrons qui a invité qui afin que les deux reçoivent leurs pièces. Base : contrat.
+Invités : dans les versions plus récentes, vous pouvez aussi accepter une invitation en tant qu'enfant sans compte (association parentale ou place familiale). Il faut un compte pour agir comme parent, acheteur ou administrateur, ou pour utiliser les parrainages. Si un invité se connecte ensuite à un compte existant et confirme la fusion, l'association parentale, la place familiale, les blocages et la preuve de l'accord d'un parent sont transférés vers ce compte. Les parents voient alors aussi la progression de ce compte. Ce que le compte ne peut pas reprendre prend fin. Si l'invité dispose encore de Lyn Pro au moment de la fusion, son entrée chez RevenueCat est conservée pour qu'un achat ne soit pas perdu.
 
 <strong>4.9 Classements et ligues</strong>
 Les autres utilisateurs connectés voient dans les classements et les ligues : votre nom d'utilisateur ou, si vous n'en avez pas choisi, le nom affiché de votre compte (qui peut être votre vrai nom fourni par Google ou Apple), les points, le niveau, la matière, la photo de profil et l'heure de la dernière activité. Choisissez donc un nom d'utilisateur qui ne révèle pas votre nom. Base : contrat.
@@ -194,16 +204,17 @@ Nous utilisons PostHog (serveurs dans l'UE, Francfort-sur-le-Main) et, dans cert
 
 À partir de la version 4.3.28 : les statistiques ne démarrent que si vous dites oui, et uniquement pour les comptes de personnes de 16 ans ou plus. Google Analytics pour Firebase ne fonctionne qu'avec le même oui. Base : consentement (art. 6, par. 1, point a RGPD, § 25, al. 1 TDDDG, la loi allemande sur la protection de la vie privée dans les services numériques). Vous pouvez le retirer dans les réglages.
 
-Version 4.3.27 (actuellement dans l'App Store) : les statistiques envoyées à PostHog sont activées dès le départ, avant même que la question vous soit posée et aussi chez les enfants. Cette version ne recueille pas de consentement préalable pour cela. Google Analytics pour Firebase est désactivé au démarrage et n'est activé qu'après que vous avez coché la case des statistiques ; au tout premier démarrage, il peut brièvement envoyer des données techniques. En outre, lors de l'enregistrement de vos choix concernant les statistiques et le partage de votre adresse e-mail, cette version récupère votre adresse IP au moyen des services api.ipify.org ou ifconfig.me et l'enregistre avec ces choix dans votre compte. Si vous ne voulez pas des statistiques, désactivez-les dans les réglages et mettez l'application à jour dès que la version 4.3.28 sera proposée.
+Version 4.3.27 (actuellement dans l'App Store) : les statistiques envoyées à PostHog sont activées dès le départ, avant même que la question vous soit posée et aussi chez les enfants. Cette version ne recueille pas de consentement préalable pour cela. Google Analytics pour Firebase est désactivé au démarrage et n'est activé qu'après que vous avez coché la case des statistiques ; au tout premier démarrage, il peut brièvement envoyer des données techniques. En outre, lors de l'enregistrement de vos choix concernant les statistiques et le partage de votre adresse e-mail, cette version récupère votre adresse IP au moyen des services api.ipify.org ou ifconfig.me et l'enregistre avec ces choix dans votre compte. Si vous ne voulez pas des statistiques, désactivez-les dans les réglages, redémarrez l'application et mettez-la à jour dès que la version 4.3.28 sera proposée.
 
-Version Android 4.2.1 : les statistiques envoyées à PostHog sont activées dès le départ. En outre, des enregistrements de l'écran sont réalisés, sur lesquels les textes et les images ne sont pas masqués. On peut y voir tout ce qui est affiché ou saisi dans l'application. Désactivez les statistiques dans les réglages ou n'utilisez plus cette version jusqu'à la parution d'une mise à jour. Sur demande, nous supprimons les enregistrements.
+Version Android 4.2.1 : les statistiques envoyées à PostHog sont activées dès le départ. Jusqu'au 24 décembre 2026, cette version réalisait en outre des enregistrements de l'écran sur lesquels les textes et les images ne sont pas masqués. On peut y voir tout ce qui était affiché ou saisi dans l'application. Le 24 décembre 2026, nous avons désactivé l'enregistrement auprès de notre service de statistiques. Une application déjà ouverte à ce moment peut encore envoyer des enregistrements jusqu'à son prochain démarrage ; notre service de statistiques est réglé de manière à ne plus les conserver. Les enregistrements existants n'ont pas été supprimés. Ils restent conservés 90 jours à compter de l'enregistrement. Sur demande, nous supprimons des enregistrements plus tôt, dans la mesure où nous pouvons vous les attribuer. Si vous ne voulez pas non plus des autres statistiques, désactivez-les dans les réglages puis redémarrez l'application.
 
 Durée de conservation : événements dans PostHog jusqu'à 7 ans, enregistrements d'écran 90 jours. Google Analytics 2 ou 14 mois selon le réglage. Comme les statistiques ne sont pas liées à votre compte, nous ne pouvons généralement pas attribuer des enregistrements précis à une personne ni les supprimer en même temps que le compte (art. 11 RGPD). Si vous nous fournissez des informations permettant cette attribution, nous nous en occupons.
 
 <strong>4.15 Sécurité et rapports d'erreur</strong>
 • Firebase App Check vérifie que les demandes proviennent de notre application (au moyen de services de vérification d'Apple et de Google).
 • En cas de plantage, Firebase Crashlytics envoie des informations sur l'erreur, l'appareil et l'application, dans les versions récentes avec une forme abrégée et chiffrée de votre identifiant de compte.
-• Contre les abus, nous comptons les demandes et conservons brièvement à cette fin des identifiants ou des valeurs chiffrées de l'adresse IP.
+• Contre les abus, nous comptons les demandes et conservons brièvement à cette fin des identifiants ou des empreintes (hachages) de l'adresse IP.
+• Lorsqu'un invité sans compte saisit un code d'invitation, ou lorsqu'un nouveau mot de passe est demandé, nous le comptons par adresse internet, et pour les codes uniquement les essais erronés. Nous n'enregistrons pas l'adresse, mais une empreinte calculée à partir de l'adresse et d'une valeur aléatoire (sel) renouvelée chaque jour. Un traitement nocturne supprime les compteurs et le sel dès qu'ils ont expiré, en général dans les trois jours.
 • Nos serveurs et Google tiennent des journaux techniques avec l'adresse IP, l'heure et le type de demande.
 Base : notre intérêt légitime à une application sûre et stable (art. 6, par. 1, point f RGPD).
 
@@ -259,8 +270,9 @@ Aux États-Unis, les autorités peuvent accéder à des données en vertu de leu
 • Associations parentales terminées : 30 jours. Invitations familiales : 30 jours. Rapports familiaux : 180 jours.
 • Signalements de contenus d'IA : 180 jours. Texte libre des questions de Lyn : 12 mois.
 • Coach d'apprentissage : analyse sur 14 jours, suppression après 30 jours.
-• Blocages d'envoi d'e-mails : 2 heures. Valeurs de blocage pour la réinitialisation du mot de passe : 2 jours.
+• Blocages d'envoi d'e-mails : 2 heures. Compteurs par adresse internet (codes d'invités, mot de passe) : jusqu'à 2 jours, supprimés au traitement nocturne suivant.
 • Événements d'abonnement RevenueCat : 90 jours.
+• Demandes de suppression encore ouvertes auprès de RevenueCat (section 9) : jusqu'à ce que la suppression ait réussi.
 • Statistiques d'utilisation : voir 4.14 et 5.3.
 • Chez Google : journaux IP de connexion quelques semaines, données de compte dans les 180 jours après suppression, rapports de plantage 90 jours, jetons App Check jusqu'à 7 jours.
 • Chez les fournisseurs d'IA : voir 4.4.
@@ -273,7 +285,7 @@ Dans l'application : réglages, supprimer le compte, confirmer l'identité. Ou �
 
 Lors de la suppression, nous effaçons le compte, le profil, les contenus, la progression, les fichiers, les messages, les invitations, l'association parentale, la preuve de l'accord et les entrées de classement. Exceptions :
 • Les statistiques chez PostHog ne sont pas liées au compte et ne sont pas supprimées automatiquement (section 4.14).
-• L'entrée chez RevenueCat n'est pas encore supprimée automatiquement à l'heure actuelle. Écrivez-nous et nous la supprimerons manuellement.
+• Lorsque votre compte est supprimé, notre serveur fait automatiquement supprimer aussi votre entrée auprès de notre service d'abonnement RevenueCat. Si cela ne réussit pas immédiatement, il réessaie de lui-même, jusqu'à 8 fois sur environ deux mois. Jusqu'à la réussite, nous conservons à cette fin l'identifiant du compte, le nombre d'essais, les dates et la nature de l'erreur. Si tous les essais échouent, cette mention reste enregistrée comme dossier ouvert.
 • La suppression du compte ne résilie pas les abonnements chez Apple ou Google. Résiliez-les dans la boutique concernée.
 • Les documents que la loi nous oblige à conserver restent enregistrés pendant ce délai.
 

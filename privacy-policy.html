@@ -125,6 +125,15 @@ Parents and children can exercise the right of access, rectification, erasure an
 <strong>3.5 What we do not do with children</strong>
 We show no third party advertising and we do not sell data. From version 4.3.28, usage statistics run only for people aged 16 or over who say yes. This is still different in versions 4.3.27 and 4.2.1 (section 4.14).
 
+<strong>3.6 Children and AI</strong>
+Whoever writes or talks to the learning mentor in Lyn, or has tasks explained, is dealing with an AI, not with a person. For protecting children's data, the GDPR (in particular Art. 8) and the German TDDDG are the main rules for us. This is what we do:
+• We ask for the date of birth and require a parent's consent under the age of 16 (section 3.1). The age is based on what the user states; we do not check identity documents.
+• When you send text, photos or files to the AI, our server gives it fixed protection rules: no sexual, violence glorifying or dangerous content, no questions about address, phone number or password, in a crisis a pointer to trusted adults and emergency numbers, and an honest answer to the question whether one is talking to a person.
+• For such requests to Google, safety filters are switched on as well. In spoken conversations the device connects directly to Google; these filters of our server do not apply there.
+• In summaries, tests and exercises you can report AI content in the app. You can also always reach us at support@nachhilfe-mentor.de.
+• No filter is perfect. Answers can be wrong or unsuitable.
+Our server's protection rules and filters do not apply to requests that the old Android version 4.2.1 sends directly to the providers.
+
 
 <strong>4. The app: which data, what for, on what legal basis</strong>
 
@@ -169,6 +178,7 @@ Section 3.3 explains what parents see. We process the link itself (identifiers o
 <strong>4.8 Family subscription, invitations and referrals</strong>
 Family subscription (once offered): up to 2 adults and 5 children. We store who belongs to the family, invitations and the reports to the family manager.
 Invitations and referrals: you get a link or code and pass it on yourself. Anyone who opens the link sees your shortened display name. For referrals we store who invited whom so that both get their coins. Legal basis: contract.
+Guests: in newer versions you can also accept an invitation as a child without an account (parent link or family seat). Anyone acting as parent, buyer or administrator, or using referrals, needs an account. If a guest later signs in to an existing account and confirms the merge, the parent link, family seat, blocks and the proof of a parent's consent move to that account. The parents then also see the learning progress of that account. What the account cannot take over ends. If the guest still has Lyn Pro at the time of the merge, the guest's entry at RevenueCat is kept so that a purchase is not lost.
 
 <strong>4.9 Leaderboards and leagues</strong>
 Other signed-in users can see in leaderboards and leagues: your username or, if you have not chosen one, the display name of your account (which may be your real name from Google or Apple), points, level, subject, profile picture and the time of your last activity. So choose a username that does not give away your name. Legal basis: contract.
@@ -194,16 +204,17 @@ We use PostHog (servers in the EU, Frankfurt am Main) and, in some versions, Goo
 
 From version 4.3.28: the statistics start only if you say yes, and only for accounts of people aged 16 or over. Google Analytics for Firebase runs only with the same yes. Legal basis: consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG, the German law on privacy in digital services). You can take it back in the settings.
 
-Version 4.3.27 (currently in the App Store): the statistics sent to PostHog are switched on from the start, even before you are asked and also for children. This version does not obtain prior consent for this. Google Analytics for Firebase is switched off at start-up and switched on only after you tick the box for statistics; at the very first start it may briefly send technical data. In addition, when saving your choices about statistics and sharing your email address, this version retrieves your IP address via the services api.ipify.org or ifconfig.me and stores it with those choices in your account. If you do not want the statistics, switch them off in the settings, and update the app as soon as version 4.3.28 is offered.
+Version 4.3.27 (currently in the App Store): the statistics sent to PostHog are switched on from the start, even before you are asked and also for children. This version does not obtain prior consent for this. Google Analytics for Firebase is switched off at start-up and switched on only after you tick the box for statistics; at the very first start it may briefly send technical data. In addition, when saving your choices about statistics and sharing your email address, this version retrieves your IP address via the services api.ipify.org or ifconfig.me and stores it with those choices in your account. If you do not want the statistics, switch them off in the settings, then restart the app, and update the app as soon as version 4.3.28 is offered.
 
-Android version 4.2.1: the statistics sent to PostHog are switched on from the start. In addition, screen recordings are made in which texts and images are not masked. They can show everything that is displayed or entered in the app. Switch off the statistics in the settings or do not continue using this version until an update appears. On request we delete the recordings.
+Android version 4.2.1: the statistics sent to PostHog are switched on from the start. Until 24 December 2026 this version also made screen recordings in which texts and images are not masked. They can show everything that was displayed or entered in the app. On 24 December 2026 we switched recording off at our statistics service. An app that was already running at that time may still send recordings until its next start; our statistics service is set so that it no longer stores them. The existing recordings have not been deleted. They remain stored for 90 days from the date of recording. On request we delete recordings earlier, as far as we can attribute them to you. If you do not want any other statistics either, switch them off in the settings and then restart the app.
 
 Retention: events in PostHog up to 7 years, screen recordings 90 days. Google Analytics 2 or 14 months depending on the setting. Because the statistics are not linked to your account, we usually cannot assign individual records to a person and cannot delete them together with the account (Art. 11 GDPR). If you give us information that makes an assignment possible, we will take care of it.
 
 <strong>4.15 Security and error reports</strong>
 • Firebase App Check verifies that requests come from our app (using verification services from Apple and Google).
 • In case of crashes, Firebase Crashlytics sends details about the error, the device and the app, in newer versions with a shortened, encrypted form of your account identifier.
-• Against abuse we count requests and briefly store identifiers or encrypted values of the IP address for this.
+• Against abuse we count requests and briefly store identifiers or check values (hashes) of the IP address for this.
+• When a guest without an account enters an invitation code, or when a new password is requested, we count this per internet address, for codes only the wrong attempts. We do not store the address but a hash of the address and a random value (salt) that is new every day. A nightly run deletes counters and salt once they have expired, usually within three days.
 • Our servers and Google keep technical logs with IP address, time and type of request.
 Legal basis: our legitimate interest in a secure and stable app (Art. 6(1)(f) GDPR).
 
@@ -259,8 +270,9 @@ In the USA, authorities may access data under their own laws. You can obtain a c
 • Ended parent links: 30 days. Family invitations: 30 days. Family reports: 180 days.
 • Reports about AI content: 180 days. Free text answers to Lyn's questions: 12 months.
 • Learning coach: evaluated over 14 days, deleted after 30 days.
-• Email sending blocks: 2 hours. Values for the password reset block: 2 days.
+• Email sending blocks: 2 hours. Counters per internet address (guest codes, password): up to 2 days, deleted at the next nightly run.
 • RevenueCat subscription events: 90 days.
+• Open deletion requests to RevenueCat (section 9): until the deletion has succeeded.
 • Usage statistics: see 4.14 and 5.3.
 • At Google: sign-in IP logs a few weeks, account data within 180 days after deletion, crash reports 90 days, App Check tokens up to 7 days.
 • At the AI providers: see 4.4.
@@ -273,7 +285,7 @@ In the app: settings, delete account, confirm identity. Or write to support@nach
 
 When deleting, we remove the account, profile, learning content, progress, files, messages, invitations, parent link, proof of consent and leaderboard entries. Exceptions:
 • The statistics at PostHog are not linked to the account and are not deleted automatically (section 4.14).
-• The entry at RevenueCat is currently not yet deleted automatically. Write to us and we will delete it manually.
+• When your account is deleted, our server automatically has your entry at our subscription service RevenueCat deleted as well. If that does not work right away, it tries again by itself, up to 8 times over about two months. Until it succeeds, we keep the account identifier, the number of attempts, the times and the type of error for this purpose. If all attempts fail, this note remains stored as an open case.
 • Deleting the account does not cancel subscriptions with Apple or Google. Cancel them in the respective store.
 • Documents that we must keep by law remain stored for that period.
 
