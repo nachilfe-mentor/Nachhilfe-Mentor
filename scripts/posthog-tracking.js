@@ -8,6 +8,25 @@
   if (window.__nachhilfeMentorPostHogLoaded) return;
   window.__nachhilfeMentorPostHogLoaded = true;
 
+  // Ohne Ja im Cookie-Hinweis (scripts/consent-banner.js) passiert nichts: Das
+  // SDK wird nicht geladen, und es entsteht keine Warteschlange.
+  function consented() {
+    if (window.__nmStatsConsent) return window.__nmStatsConsent === "granted";
+    try { return localStorage.getItem("nm-stats-consent") === "granted"; } catch (e) { return false; }
+  }
+
+  function startPostHog() {
+    if (window.__nmPostHogStarted || !consented()) return;
+    window.__nmPostHogStarted = true;
+    loadSdk();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initTracking);
+    } else {
+      initTracking();
+    }
+  }
+
+  function loadSdk() {
   !function (t, e) {
     var o, n, p, r;
     e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) {
@@ -62,13 +81,17 @@
     // Lokal gesetzte Werte gehen den Einstellungen des PostHog-Projekts vor.
     capture_heatmaps: false,
     disable_session_recording: true,
+    // Ohne Sammelversand liegt nach einem Widerruf nichts mehr in der Warteschlange.
+    request_batching: false,
     before_send: function (event) {
+      if (!consented()) return null;
       if (!event || !event.properties) return event;
       delete event.properties.$initial_person_info;
       delete event.properties.$person_processing_info;
       return event;
     }
   });
+  }
 
   function capture(name, props) {
     if (!window.posthog || typeof window.posthog.capture !== "function") return;
@@ -293,9 +316,6 @@
     onScroll();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initTracking);
-  } else {
-    initTracking();
-  }
+  window.addEventListener("nm-stats-consent", startPostHog);
+  startPostHog();
 })();

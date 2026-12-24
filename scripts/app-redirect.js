@@ -7,10 +7,13 @@
   if (!link) return;
 
   var start = Date.now();
-  // Wartet höchstens 1,2 Sekunden auf die Statistik, damit der Scan gezählt wird. Ohne Statistik geht es trotzdem weiter.
+  // Ist die Statistik erlaubt, wartet die Seite höchstens 1,2 Sekunden auf sie, damit der
+  // Scan gezählt wird. Sonst geht es sofort weiter.
+  var wanted = false;
+  try { wanted = localStorage.getItem('nm-stats-consent') === 'granted'; } catch (e) {}
   var timer = setInterval(function () {
     var ready = window.posthog && window.posthog.__loaded;
-    if (!ready && Date.now() - start < 1200) return;
+    if (!ready && wanted && Date.now() - start < 1200) return;
     clearInterval(timer);
     if (ready) {
       window.posthog.capture('app_download_click', {

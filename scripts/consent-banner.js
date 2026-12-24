@@ -1,20 +1,23 @@
 /**
- * Cookie-Consent-Banner für Google Analytics (GA4, G-EJGS7V6113).
- * DSGVO/TDDDG: gtag.js wird erst NACH aktiver Einwilligung geladen
- * (Google Consent Mode v2 als zusätzliche Absicherung).
+ * Cookie-Hinweis für beide Statistiken: Google Analytics (GA4, G-EJGS7V6113)
+ * und PostHog (scripts/posthog-tracking.js).
+ * DSGVO/TDDDG: beide werden erst NACH aktiver Einwilligung geladen.
  * Widerruf jederzeit über den 🍪-Button unten links.
  */
 (function () {
   'use strict';
 
   var GA_ID = 'G-EJGS7V6113';
-  var STORAGE_KEY = 'nm-ga-consent'; // 'granted' | 'denied'
+  // Neuer Schlüssel: Eine Wahl unter dem alten Schlüssel 'nm-ga-consent' galt nur
+  // für Google Analytics und zählt für PostHog nicht. Deshalb neu fragen.
+  var STORAGE_KEY = 'nm-stats-consent'; // 'granted' | 'denied'
+  var OLD_STORAGE_KEY = 'nm-ga-consent';
 
   var LANG = (document.documentElement.lang || 'de').slice(0, 2);
   var TEXTS = {
     de: {
-      title: 'Cookies für Statistik?',
-      body: 'Wir möchten mit Google Analytics verstehen, wie unsere Website genutzt wird. Dabei werden Cookies gesetzt und Daten (z. B. gekürzte IP-Adresse) an Google übertragen. Die Nutzung ist freiwillig – die Website funktioniert auch ohne. Details in der ',
+      title: 'Statistik erlauben?',
+      body: 'Wir möchten mit Google Analytics und PostHog verstehen, wie unsere Website genutzt wird. Wir laden beide nur, wenn Sie „Akzeptieren“ wählen. Google Analytics setzt dann Cookies und überträgt Daten, auch Ihre IP-Adresse, an Google, auch in die USA. PostHog (Server in der EU) arbeitet ohne Cookies. Das ist freiwillig, die Website funktioniert auch ohne. Details in der ',
       policy: 'Datenschutzerklärung',
       policyUrl: '/datenschutzerklaerung.html',
       accept: 'Akzeptieren',
@@ -22,8 +25,8 @@
       settings: 'Cookie-Einstellungen'
     },
     en: {
-      title: 'Cookies for statistics?',
-      body: 'We would like to use Google Analytics to understand how our website is used. This sets cookies and transfers data (e.g. a truncated IP address) to Google. This is optional – the website works without it. Details in our ',
+      title: 'Allow statistics?',
+      body: 'We would like to use Google Analytics and PostHog to understand how our website is used. We load both only if you choose “Accept”. Google Analytics then sets cookies and transfers data, including your IP address, to Google, also in the USA. PostHog (servers in the EU) works without cookies. This is optional, the website works without it. Details in our ',
       policy: 'Privacy Policy',
       policyUrl: '/privacy-policy.html',
       accept: 'Accept',
@@ -31,8 +34,8 @@
       settings: 'Cookie settings'
     },
     fr: {
-      title: 'Cookies statistiques ?',
-      body: 'Nous souhaitons utiliser Google Analytics pour comprendre l’utilisation de notre site. Des cookies sont alors déposés et des données (p. ex. adresse IP tronquée) transmises à Google. C’est facultatif – le site fonctionne sans. Détails dans notre ',
+      title: 'Autoriser les statistiques ?',
+      body: 'Nous souhaitons utiliser Google Analytics et PostHog pour comprendre l’utilisation de notre site. Nous ne chargeons ces deux outils que si vous choisissez « Accepter ». Google Analytics dépose alors des cookies et transmet des données, dont votre adresse IP, à Google, également aux États-Unis. PostHog (serveurs dans l’UE) fonctionne sans cookies. C’est facultatif, le site fonctionne aussi sans. Détails dans notre ',
       policy: 'Politique de confidentialité',
       policyUrl: '/politique-de-confidentialite.html',
       accept: 'Accepter',
@@ -45,7 +48,10 @@
   function loadGA() {
     if (window.__nmGaLoaded) return;
     window.__nmGaLoaded = true;
+    window['ga-disable-' + GA_ID] = false;
     window.dataLayer = window.dataLayer || [];
+    // Was Seiten vor dem Ja in die Warteschlange gelegt haben, wird nicht nachgeschickt.
+    window.dataLayer.length = 0;
     window.gtag = window.gtag || function () { dataLayer.push(arguments); };
     gtag('consent', 'default', {
       ad_storage: 'denied',
@@ -75,8 +81,8 @@
       '#nm-consent .nm-row{display:flex;gap:10px;flex-wrap:wrap;}' +
       '#nm-consent button{flex:1;min-width:120px;cursor:pointer;font-family:"Space Grotesk",Inter,sans-serif;' +
       'font-size:14px;font-weight:600;padding:11px 18px;border-radius:10px;border:1px solid transparent;}' +
-      '#nm-consent .nm-accept{background:linear-gradient(135deg,#4facfe 0%,#8b5cf6 100%);color:#fff;}' +
-      '#nm-consent .nm-decline{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.15);color:#f1f5f9;}' +
+      // Ablehnen ist genauso auffällig wie Annehmen.
+      '#nm-consent .nm-accept,#nm-consent .nm-decline{background:#1e293b;border-color:rgba(255,255,255,0.35);color:#f1f5f9;}' +
       '#nm-cookie-chip{position:fixed;left:14px;bottom:14px;z-index:99998;background:#0d1117;' +
       'border:1px solid rgba(255,255,255,0.12);border-radius:999px;width:38px;height:38px;font-size:17px;' +
       'cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.45);line-height:1;}' +
@@ -93,6 +99,7 @@
     if (document.getElementById('nm-cookie-chip')) return;
     var c = document.createElement('button');
     c.id = 'nm-cookie-chip';
+    c.className = 'ph-no-capture'; // Die Wahl selbst wird nicht mitgezählt.
     c.type = 'button';
     c.title = T.settings;
     c.setAttribute('aria-label', T.settings);
@@ -101,14 +108,38 @@
     document.body.appendChild(c);
   }
 
+  // posthog-tracking.js liest diese Antwort. Der Merker im Fenster gilt auch,
+  // wenn der Browser localStorage sperrt.
+  function announce(value) {
+    window.__nmStatsConsent = value;
+    window.dispatchEvent(new CustomEvent('nm-stats-consent', { detail: value }));
+  }
+
+  function deleteGaCookies() {
+    var parts = location.hostname.split('.');
+    var domains = [''];
+    for (var i = 0; i + 1 < parts.length; i++) domains.push('; domain=.' + parts.slice(i).join('.'));
+    document.cookie.split(';').forEach(function (entry) {
+      var name = entry.split('=')[0].trim();
+      if (name !== '_ga' && name.indexOf('_ga_') !== 0) return;
+      domains.forEach(function (domain) {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + domain;
+      });
+    });
+  }
+
   function decide(value) {
+    var running = window.__nmGaLoaded || window.__nmPostHogStarted;
     try { localStorage.setItem(STORAGE_KEY, value); } catch (e) {}
     removeBanner();
     showChip();
-    if (value === 'granted') loadGA();
-    else if (window.__nmGaLoaded && window.gtag) {
-      gtag('consent', 'update', { analytics_storage: 'denied' });
-    }
+    announce(value);
+    if (value === 'granted') { loadGA(); return; }
+    // Ablehnen und Widerruf: Google Analytics sperren und seine Cookies löschen.
+    // Lief schon eines der beiden Skripte, lädt die Seite neu, ohne sie.
+    window['ga-disable-' + GA_ID] = true;
+    deleteGaCookies();
+    if (running) location.reload();
   }
 
   function showBanner() {
@@ -116,6 +147,7 @@
     css();
     var b = document.createElement('div');
     b.id = 'nm-consent';
+    b.className = 'ph-no-capture';
     b.setAttribute('role', 'dialog');
     b.setAttribute('aria-label', T.title);
 
@@ -154,11 +186,15 @@
   window.openCookieSettings = showBanner;
 
   function init() {
-    var stored = null;
-    try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-    if (stored === 'granted') { loadGA(); showChip(); }
-    else if (stored === 'denied') { showChip(); }
-    else { showBanner(); }
+    var answer = null;
+    try { answer = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    try { localStorage.removeItem(OLD_STORAGE_KEY); } catch (e) {}
+    if (answer === 'granted') { loadGA(); showChip(); return; }
+    // Cookies aus einer früheren Zustimmung nur für Google Analytics.
+    window['ga-disable-' + GA_ID] = true;
+    deleteGaCookies();
+    if (answer === 'denied') showChip();
+    else showBanner();
   }
 
   if (document.readyState === 'loading') {
