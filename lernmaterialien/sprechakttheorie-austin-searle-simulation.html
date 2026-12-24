@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6740411879">
   <meta name="robots" content="index,follow">
   <title>Sprechakttheorie nach Austin und Searle: Illokutionstypen üben | Nachhilfe Mentor</title>
   <meta name="description" content="Interaktive Simulation zur Sprechakttheorie: Ordne Äußerungen den Illokutionstypen nach Searle zu, erkenne indirekte Sprechakte und erhalte sofort Feedback.">
@@ -677,7 +678,7 @@
 ───────────────────────────────────────────────────── */
 const STUFE1 = [
   {
-    utterance: "„Die Sitzung ist hiermit eröffnet."",
+    utterance: "„Die Sitzung ist hiermit eröffnet.“",
     context: "Kontext: Ein Richter zu Beginn der Verhandlung.",
     answer: "Deklarativum",
     indirect: false,
@@ -690,7 +691,7 @@ const STUFE1 = [
     }
   },
   {
-    utterance: "„Es tut mir wirklich leid, dass das passiert ist."",
+    utterance: "„Es tut mir wirklich leid, dass das passiert ist.“",
     context: "Kontext: Eine Person entschuldigt sich bei einer anderen.",
     answer: "Expressivum",
     indirect: false,
@@ -703,7 +704,7 @@ const STUFE1 = [
     }
   },
   {
-    utterance: "„Schreib das bitte sofort auf!"",
+    utterance: "„Schreib das bitte sofort auf!“",
     context: "Kontext: Eine Lehrkraft zur Klasse.",
     answer: "Direktivum",
     indirect: false,
@@ -716,7 +717,7 @@ const STUFE1 = [
     }
   },
   {
-    utterance: "„Morgen wird es in weiten Teilen Deutschlands regnen."",
+    utterance: "„Morgen wird es in weiten Teilen Deutschlands regnen.“",
     context: "Kontext: Wettervorhersage im Radio.",
     answer: "Repräsentativum",
     indirect: false,
@@ -729,7 +730,7 @@ const STUFE1 = [
     }
   },
   {
-    utterance: "„Ich verspreche dir, dass ich morgen früh anrufe."",
+    utterance: "„Ich verspreche dir, dass ich morgen früh anrufe.“",
     context: "Kontext: Ein Freund zum anderen.",
     answer: "Kommissivum",
     indirect: false,
@@ -748,7 +749,7 @@ const STUFE1 = [
 ───────────────────────────────────────────────────── */
 const STUFE2 = [
   {
-    utterance: "„Könntest du vielleicht etwas leiser sein?"",
+    utterance: "„Könntest du vielleicht etwas leiser sein?“",
     context: "Kontext: In einer Bibliothek, jemand macht Lärm. Grammatische Form: Fragesatz (Konjunktiv II).",
     answer: "Direktivum",
     indirect: true,
@@ -761,7 +762,7 @@ const STUFE2 = [
     }
   },
   {
-    utterance: "„Weißt du, wie spät es ist?"",
+    utterance: "„Weißt du, wie spät es ist?“",
     context: "Kontext: Person A fragt Person B auf der Straße. Grammatische Form: Fragesatz.",
     answer: "Direktivum",
     indirect: true,
@@ -774,7 +775,7 @@ const STUFE2 = [
     }
   },
   {
-    utterance: "„Es wäre wirklich schön, wenn du rechtzeitig antworten würdest."",
+    utterance: "„Es wäre wirklich schön, wenn du rechtzeitig antworten würdest.“",
     context: "Kontext: Eine Chefin zur Mitarbeiterin per E-Mail. Grammatische Form: Aussagesatz (Konjunktiv II).",
     answer: "Direktivum",
     indirect: true,
@@ -787,7 +788,7 @@ const STUFE2 = [
     }
   },
   {
-    utterance: "„Ihr Bericht war… nun ja, sehr interessant."",
+    utterance: "„Ihr Bericht war… nun ja, sehr interessant.“",
     context: "Kontext: Lehrerin zum Schüler nach einem Referat. Pause und Zögern beim Sprechen. Grammatische Form: Aussagesatz.",
     answer: "Repräsentativum",
     indirect: true,
@@ -800,7 +801,7 @@ const STUFE2 = [
     }
   },
   {
-    utterance: "„Jemand könnte jetzt mal den Tisch abräumen."",
+    utterance: "„Jemand könnte jetzt mal den Tisch abräumen.“",
     context: "Kontext: Elternteil nach dem Abendessen. Grammatische Form: Aussagesatz.",
     answer: "Direktivum",
     indirect: true,
@@ -901,7 +902,7 @@ function showQuestion() {
 
   /* Modell animieren */
   animateModel(
-    q.utterance.replace(/[„"]/g, '').substring(0, 40) + '…',
+    q.utterance.replace(/[„“]/g, '').substring(0, 40) + '…',
     null,
     null
   );
@@ -966,7 +967,7 @@ function handleAnswer(chosen) {
   }
 
   /* Modell mit konkreten Werten aktualisieren */
-  const lokEx  = q.utterance.replace(/[„"]/g, '').substring(0, 45);
+  const lokEx  = q.utterance.replace(/[„“]/g, '').substring(0, 45);
   const illEx  = q.answer + ' – ' + q.context.split('.')[0];
   const perlEx = correct ? 'Hörer versteht die Sprecherabsicht' : 'Kommunikation kann scheitern';
   animateModel(lokEx, illEx, perlEx);

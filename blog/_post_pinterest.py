@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 
 import requests
 
-POSTIZ_API_KEY = "0e2a2a6b9fca79305409ccdfabb17ea5c631b762416a64fd2ebb02e21bf7c22e"
+POSTIZ_API_KEY = os.environ.get("POSTIZ_API_KEY", "")
 POSTIZ_BASE_URL = "https://api.postiz.com/public/v1"
 PINTEREST_ID = "cmng2dk8p04p2pn0ygk520i1p"
 SITE_URL = "https://nachhilfe-mentor.de"
@@ -41,6 +41,8 @@ MIME_TYPES = {
 
 
 def auth_headers(extra=None):
+    if not POSTIZ_API_KEY:
+        raise SystemExit("POSTIZ_API_KEY fehlt in der Umgebung")
     h = {"Authorization": POSTIZ_API_KEY}
     if extra:
         h.update(extra)

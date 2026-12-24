@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6740411879">
   <meta name="robots" content="index,follow">
   <title>Watzlawicks Kommunikationsaxiome – interaktive Simulation üben | Nachhilfe Mentor</title>
   <meta name="description" content="Erkenne in animierten Dialogszenen, welches von Watzlawicks 5 Kommunikationsaxiomen wirkt: löse Aufgaben mit sofortigem Feedback und verstehe Missverständnisse.">
@@ -728,9 +729,9 @@
 
   <div class="sim-footer">
     Quelle: Watzlawick, P., Beavin, J. H. &amp; Jackson, D. D. (1967/2011). <em>Menschliche Kommunikation</em>, 12. Aufl. Huber: Bern. —
-    <a href="/lernmaterialien/lernsimulationen/grice-konversationsmaximen-simulation.html">Gricesche Konversationsmaximen</a> ·
-    <a href="/lernmaterialien/lernsimulationen/vier-ohren-modell-kommunikation-simulation.html">Vier-Ohren-Modell</a> ·
-    <a href="/lernmaterialien/lernsimulationen/buehler-organon-modell-simulation.html">Bühler-Organon-Modell</a>
+    <a href="/lernmaterialien/grice-konversationsmaximen-simulation.html">Gricesche Konversationsmaximen</a> ·
+    <a href="/lernmaterialien/vier-ohren-modell-kommunikation-simulation.html">Vier-Ohren-Modell</a> ·
+    <a href="/lernmaterialien/buehler-organon-modell-simulation.html">Bühler-Organon-Modell</a>
   </div>
 
 </main>
@@ -754,14 +755,14 @@ const scenes = [
       { id: "D", text: "Axiom 5 – Symmetrische Interaktion" }
     ],
     correct: "A",
-    feedbackCorrect: "Genau richtig! Toms Schweigen und das Abwenden sind eindeutig <span class=\"axiom-highlight\">Axiom 1</span>: „Man kann nicht nicht kommunizieren." Obwohl Tom kein Wort sagt, kommuniziert sein Verhalten (Schweigen, Wegsehen, Körperhaltung) sehr deutlich – Maria empfängt die Botschaft: „Ich will nicht reden." Es gibt kein Verhalten, das <em>keine</em> Botschaft trägt.",
-    feedbackWrong: "Nicht ganz. Die Szene illustriert primär <span class=\"axiom-highlight\">Axiom 1</span>: „Man kann nicht nicht kommunizieren." Toms Schweigen ist selbst eine Botschaft – er kommuniziert durch sein Verhalten, ohne ein Wort zu sagen. Nicht-Handeln und Schweigen sind in Gegenwart anderer immer kommunikativ.",
+    feedbackCorrect: "Genau richtig! Toms Schweigen und das Abwenden sind eindeutig <span class=\"axiom-highlight\">Axiom 1</span>: „Man kann nicht nicht kommunizieren.“ Obwohl Tom kein Wort sagt, kommuniziert sein Verhalten (Schweigen, Wegsehen, Körperhaltung) sehr deutlich – Maria empfängt die Botschaft: „Ich will nicht reden.“ Es gibt kein Verhalten, das <em>keine</em> Botschaft trägt.",
+    feedbackWrong: "Nicht ganz. Die Szene illustriert primär <span class=\"axiom-highlight\">Axiom 1</span>: „Man kann nicht nicht kommunizieren.“ Toms Schweigen ist selbst eine Botschaft – er kommuniziert durch sein Verhalten, ohne ein Wort zu sagen. Nicht-Handeln und Schweigen sind in Gegenwart anderer immer kommunikativ.",
     memo: "Merksatz: Auch Schweigen spricht Bände. In Gegenwart anderer ist jedes Verhalten eine Botschaft."
   },
   {
-    context: "Die Klassenlehrerin schreibt eine Prüfungsaufgabe an die Tafel und sagt mit gelangweilter Stimme und gleichgültigem Gesichtsausdruck: „Das ist wirklich eine super Aufgabe – ihr werdet sie lieben."",
+    context: "Die Klassenlehrerin schreibt eine Prüfungsaufgabe an die Tafel und sagt mit gelangweilter Stimme und gleichgültigem Gesichtsausdruck: „Das ist wirklich eine super Aufgabe – ihr werdet sie lieben.“",
     dialogs: [
-      { speaker: "Lehrerin", side: "left", text: "„Das ist wirklich eine super Aufgabe – ihr werdet sie lieben."", delay: 300, bodyNote: "Tonfall: gelangweilt, Mimik: gleichgültig" },
+      { speaker: "Lehrerin", side: "left", text: "„Das ist wirklich eine super Aufgabe – ihr werdet sie lieben.“", delay: 300, bodyNote: "Tonfall: gelangweilt, Mimik: gleichgültig" },
       { speaker: "Schüler:in", side: "right", text: "(denkt: Meint sie das ernst?)", style: "silent-bubble", delay: 1000 }
     ],
     question: "Welches Axiom Watzlawicks erklärt das Missverständnis in dieser Szene?",
@@ -772,16 +773,16 @@ const scenes = [
       { id: "D", text: "Axiom 3 – Interpunktion von Kommunikation" }
     ],
     correct: "C",
-    feedbackCorrect: "Korrekt! Das ist ein klassisches Beispiel für <span class=\"axiom-highlight\">Axiom 4</span>: Digitale und analoge Kommunikation. Die <em>digitale</em> Ebene (Worte: „super Aufgabe – ihr werdet sie lieben") widerspricht der <em>analogen</em> Ebene (Tonfall: gelangweilt, Mimik: gleichgültig). Solche Widersprüche erzeugen Verwirrung und Misstrauen.",
+    feedbackCorrect: "Korrekt! Das ist ein klassisches Beispiel für <span class=\"axiom-highlight\">Axiom 4</span>: Digitale und analoge Kommunikation. Die <em>digitale</em> Ebene (Worte: „super Aufgabe – ihr werdet sie lieben“) widerspricht der <em>analogen</em> Ebene (Tonfall: gelangweilt, Mimik: gleichgültig). Solche Widersprüche erzeugen Verwirrung und Misstrauen.",
     feedbackWrong: "Hier geht es um <span class=\"axiom-highlight\">Axiom 4</span>: Digitale und analoge Kommunikation. Die <em>digitalen</em> Worte (positiver Inhalt) widersprechen der <em>analogen</em> Kommunikation (gleichgültiger Tonfall, Mimik). Axiom 4 beschreibt genau diesen Widerspruch zwischen dem was gesagt wird und wie es gesagt wird.",
     memo: "Merksatz: Wenn Worte und Körpersprache nicht übereinstimmen, glauben wir eher der analogen Ebene (Mimik, Tonfall)."
   },
   {
     context: "Zwei Kolleginnen, Lea und Jana, streiten über die Qualität ihrer Berichte. Lea sagt, Jana überkorrigiere sie ständig. Jana sagt, sie korrigiere nur, weil Lea so viele Fehler mache.",
     dialogs: [
-      { speaker: "Lea", side: "left", text: "„Du machst mich fertig mit deinen ständigen Korrekturen!"", style: "conflict-bubble", delay: 300 },
-      { speaker: "Jana", side: "right", text: "„Ich korrigiere dich doch nur, weil du so viele Fehler machst!"", style: "conflict-bubble", delay: 900 },
-      { speaker: "Lea", side: "left", text: "„Ich mache Fehler, weil du mich so nervös machst!"", style: "conflict-bubble", delay: 1500 }
+      { speaker: "Lea", side: "left", text: "„Du machst mich fertig mit deinen ständigen Korrekturen!“", style: "conflict-bubble", delay: 300 },
+      { speaker: "Jana", side: "right", text: "„Ich korrigiere dich doch nur, weil du so viele Fehler machst!“", style: "conflict-bubble", delay: 900 },
+      { speaker: "Lea", side: "left", text: "„Ich mache Fehler, weil du mich so nervös machst!“", style: "conflict-bubble", delay: 1500 }
     ],
     question: "Welches Axiom steht im Zentrum dieses Konflikts?",
     options: [
@@ -791,16 +792,16 @@ const scenes = [
       { id: "D", text: "Axiom 1 – Man kann nicht nicht kommunizieren" }
     ],
     correct: "B",
-    feedbackCorrect: "Sehr gut! Das ist ein Lehrbuchbeispiel für <span class=\"axiom-highlight\">Axiom 3</span>: die Interpunktion von Kommunikation. Beide Personen sehen sich als Reagierende – Lea reagiert auf Janas Korrekturen, Jana reagiert auf Leas Fehler. Dieses zirkuläre Muster entsteht, weil jede Person eine andere „Interpunktion" (einen anderen Anfangspunkt) setzt.",
+    feedbackCorrect: "Sehr gut! Das ist ein Lehrbuchbeispiel für <span class=\"axiom-highlight\">Axiom 3</span>: die Interpunktion von Kommunikation. Beide Personen sehen sich als Reagierende – Lea reagiert auf Janas Korrekturen, Jana reagiert auf Leas Fehler. Dieses zirkuläre Muster entsteht, weil jede Person eine andere „Interpunktion“ (einen anderen Anfangspunkt) setzt.",
     feedbackWrong: "Der Kern liegt bei <span class=\"axiom-highlight\">Axiom 3</span>: Interpunktion von Kommunikation. Der Streit ist ein Zirkel: Lea erklärt ihr Verhalten mit Janas Verhalten – und umgekehrt. Beide sehen sich als Opfer und den anderen als Auslöser. Watzlawick nennt das das Interpunktionsproblem: Wo der Kreis beginnt, ist eine Frage der Perspektive.",
-    memo: "Merksatz: „Wer hat angefangen?" ist im Interpunktionsproblem keine beantwortbare Frage – Kommunikation ist zirkulär."
+    memo: "Merksatz: „Wer hat angefangen?“ ist im Interpunktionsproblem keine beantwortbare Frage – Kommunikation ist zirkulär."
   },
   {
     context: "Im Unterricht erklärt die Lehrerin den Stoff, die Schülerinnen und Schüler hören zu, machen Notizen und fragen bei Unklarheiten nach. Die Lehrerin gibt Antworten und Korrekturen.",
     dialogs: [
-      { speaker: "Lehrerin", side: "left", text: "„Die Formel lautet: F = m · a. Habt ihr das?"", delay: 300 },
-      { speaker: "Schüler:in", side: "right", text: "„Ja – aber was bedeutet das a genau?"", delay: 900 },
-      { speaker: "Lehrerin", side: "left", text: "„Gute Frage! Das a steht für Beschleunigung."", delay: 1500 }
+      { speaker: "Lehrerin", side: "left", text: "„Die Formel lautet: F = m · a. Habt ihr das?“", delay: 300 },
+      { speaker: "Schüler:in", side: "right", text: "„Ja – aber was bedeutet das a genau?“", delay: 900 },
+      { speaker: "Lehrerin", side: "left", text: "„Gute Frage! Das a steht für Beschleunigung.“", delay: 1500 }
     ],
     question: "Welches Axiom beschreibt die Rollenstruktur dieser Interaktion am treffendsten?",
     options: [
@@ -828,7 +829,7 @@ const stage2Options = [
 const stage2Analysis = [
   {
     axiom: "Axiom 1 – Man kann nicht nicht kommunizieren",
-    text: "Annas Schweigen beim Abendessen und ihr Starren auf das Handy sind klare Botschaften: „Ich will keinen Kontakt." Ben empfängt diese Botschaft, auch wenn Anna kein Wort sagt."
+    text: "Annas Schweigen beim Abendessen und ihr Starren auf das Handy sind klare Botschaften: „Ich will keinen Kontakt.“ Ben empfängt diese Botschaft, auch wenn Anna kein Wort sagt."
   },
   {
     axiom: "Axiom 2 – Inhalts- und Beziehungsaspekt",
@@ -836,7 +837,7 @@ const stage2Analysis = [
   },
   {
     axiom: "Axiom 3 – Interpunktion",
-    text: "Anna sagt: „Ich ziehe mich zurück, weil Ben mich nicht ernst nimmt." Ben sagt: „Ich gehe auf Abstand, weil Anna so abweisend ist." Beide sehen sich als Opfer – und genau das ist das Interpunktionsproblem: Der Zirkel hat keinen objektiven Anfang."
+    text: "Anna sagt: „Ich ziehe mich zurück, weil Ben mich nicht ernst nimmt.“ Ben sagt: „Ich gehe auf Abstand, weil Anna so abweisend ist.“ Beide sehen sich als Opfer – und genau das ist das Interpunktionsproblem: Der Zirkel hat keinen objektiven Anfang."
   },
   {
     axiom: "Axiom 5 – Komplementäre Interaktion (Zug-Rückzug)",
