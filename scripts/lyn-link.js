@@ -45,11 +45,13 @@
     open.setAttribute('href', href);
     open.hidden = false;
     byId('ll-store').classList.remove('btn-primary');
+    byId('ll-help').textContent = 'Der Knopf tut nichts?';
   }
 
   if (isTrap) {
     var trap = single('f');
     if (trap === null || !TRAP_RE.test(trap)) {
+      byId('ll-valid').hidden = true;
       showError();
       return;
     }

@@ -139,6 +139,7 @@ p { overflow-wrap: break-word; }
 .btn-copy { width: auto; min-width: 180px; min-height: 46px; display: inline-flex; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
+.valid { font-size: 14px; color: var(--muted); text-align: center; margin-top: 10px; }
 .android { font-size: 14px; color: var(--muted); text-align: center; margin-top: 8px; }
 .android a { display: inline-block; min-height: 44px; padding: 11px 8px; color: var(--accent); font-weight: 700; }
 
@@ -151,8 +152,17 @@ li { margin-bottom: 6px; }
   margin-top: 20px;
   padding-top: 14px;
 }
-.note + .note { border-top: 0; margin-top: 0; padding-top: 8px; }
 
 footer { text-align: center; font-size: 14px; color: var(--muted); padding: 0 12px 20px; }
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 12px; }
 footer a { display: inline-block; min-height: 44px; min-width: 44px; padding: 11px 6px; color: var(--muted); }
+
+/* Kleine Handys (320 x 568): der Knopf in die App soll ohne Scrollen sichtbar sein. */
+@media (max-width: 340px) {
+  header { padding-top: 6px; padding-bottom: 0; }
+  .card { padding: 16px 14px; }
+  h1 { font-size: 22px; margin-bottom: 8px; }
+  .lead { font-size: 15px; line-height: 1.45; margin-bottom: 12px; }
+  .code-box { padding: 10px 8px 12px; margin-bottom: 10px; }
+  .code { margin-bottom: 4px; }
+}
