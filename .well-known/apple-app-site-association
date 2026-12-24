@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["YDNC3Z7M6B.com.thuemmlerai.nachhilfementor"],
+        "components": [
+          { "/": "/einladung/", "?": { "c": "??????" }, "comment": "Eltern verbinden" },
+          { "/": "/einladung", "?": { "c": "??????" }, "comment": "ohne Schraegstrich" },
+          { "/": "/familie/", "?": { "c": "??????" }, "comment": "Lyn Pro Familie" },
+          { "/": "/familie", "?": { "c": "??????" }, "comment": "ohne Schraegstrich" },
+          { "/": "/empfehlung/", "?": { "c": "??????" }, "comment": "Empfehlung" },
+          { "/": "/empfehlung", "?": { "c": "??????" }, "comment": "ohne Schraegstrich" },
+          { "/": "/falle/", "?": { "f": "?*" }, "comment": "geteilte Lyn-Falle" },
+          { "/": "/falle", "?": { "f": "?*" }, "comment": "ohne Schraegstrich" }
+        ]
+      }
+    ]
+  }
+}

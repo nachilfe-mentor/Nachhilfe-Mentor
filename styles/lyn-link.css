@@ -1,0 +1,158 @@
+/* Seiten hinter den Lyn-Links (/einladung/, /familie/, /empfehlung/, /falle/).
+   Farben wie in der Lyn-App, keine fremden Schriften. */
+:root {
+  color-scheme: light dark;
+  --bg: #fbf8f3;
+  --card: #ffffff;
+  --ink: #28243a;
+  --muted: #5d586f;
+  --edge: #eae4f1;
+  --control-edge: #857d9c;
+  --soft: #f1ecfb;
+  --accent: #5136c9;
+  --button: #7653f1;
+  --button-edge: #5136c9;
+  --warn-bg: #fff0ee;
+  --warn-edge: #d95752;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #19172a;
+    --card: #28253a;
+    --ink: #f7f4ff;
+    --muted: #c3bed3;
+    --edge: #46415b;
+    --control-edge: #8b83a5;
+    --soft: #3a3552;
+    --accent: #c9b8ff;
+    --warn-bg: #43293a;
+    --warn-edge: #ff9a92;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+header { padding: 12px 16px 4px; text-align: center; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 19px;
+}
+.brand img { width: 40px; height: 40px; border-radius: 12px; background: #fff; }
+.brand span span { font-weight: 500; font-size: 14px; color: var(--muted); }
+
+main { flex: 1; width: 100%; max-width: 480px; margin: 0 auto; padding: 8px 12px 24px; }
+.card {
+  background: var(--card);
+  border: 2px solid var(--edge);
+  border-radius: 24px;
+  padding: 22px 18px;
+}
+h1 {
+  font-family: ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 800;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  margin-bottom: 10px;
+}
+h2 { font-size: 17px; line-height: 1.3; font-weight: 800; margin: 24px 0 8px; }
+h3 { font-size: 15px; font-weight: 800; margin: 16px 0 6px; }
+p { overflow-wrap: break-word; }
+.lead { color: var(--muted); margin-bottom: 18px; }
+
+.code-box {
+  background: var(--soft);
+  border-radius: 18px;
+  padding: 14px 10px 16px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.code-label { font-size: 14px; color: var(--muted); }
+.code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 40px;
+  font-size: clamp(36px, 12vw, 48px);
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding-left: 0.1em;
+  margin-bottom: 8px;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.error {
+  background: var(--warn-bg);
+  border: 2px solid var(--warn-edge);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.note-js {
+  background: var(--soft);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.actions { display: flex; flex-direction: column; gap: 10px; }
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 2px solid var(--control-edge);
+  border-bottom-width: 4px;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary { background: var(--button); border-color: var(--button-edge); color: #fff; }
+.btn:active { transform: translateY(1px); }
+.btn-copy { width: auto; min-width: 180px; min-height: 46px; display: inline-flex; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.android { font-size: 14px; color: var(--muted); text-align: center; margin-top: 8px; }
+.android a { display: inline-block; min-height: 44px; padding: 11px 8px; color: var(--accent); font-weight: 700; }
+
+ol { padding-left: 22px; }
+li { margin-bottom: 6px; }
+.note {
+  font-size: 14px;
+  color: var(--muted);
+  border-top: 2px solid var(--edge);
+  margin-top: 20px;
+  padding-top: 14px;
+}
+.note + .note { border-top: 0; margin-top: 0; padding-top: 8px; }
+
+footer { text-align: center; font-size: 14px; color: var(--muted); padding: 0 12px 20px; }
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 12px; }
+footer a { display: inline-block; min-height: 44px; min-width: 44px; padding: 11px 6px; color: var(--muted); }
